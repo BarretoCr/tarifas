@@ -19,6 +19,7 @@ function mostrarFormulario() {
   }
 }
 
+
 function calcularTarifaUrbano() {
   const peso = parseFloat(document.getElementById("peso").value);
   const zona = parseInt(document.getElementById("zona").value);
@@ -37,30 +38,43 @@ function calcularTarifaUrbano() {
       tarifaBase = 15122;
       adicional = 25;
       break;
+
     case 1:
       tarifaBase = 23488;
       adicional = 30;
       break;
+
     case 2:
       tarifaBase = 34936;
       adicional = 43;
       break;
+
     case 3:
       tarifaBase = 41544;
       adicional = 46;
       break;
+
     default:
       resultado.innerHTML = "❗ Zona no válida.";
       return;
   }
 
   let total = tarifaBase;
+
   if (peso > 750) {
     total += (peso - 750) * adicional;
   }
 
-  resultado.innerHTML = `✅ Tarifa Urbana: $${total.toFixed(0)}`;
+  resultado.innerHTML =
+    `✅ Tarifa Urbana: $${total.toLocaleString("es-CO", {
+      maximumFractionDigits: 0
+    })}`;
 }
+
+
+/* ============================================================
+   TARIFAS METROPOLITANAS
+   ============================================================ */
 
 function calcularTarifaMetropolitano() {
   const destinoMetro = document.getElementById("metroDestino").value;
@@ -73,97 +87,462 @@ function calcularTarifaMetropolitano() {
   }
 
   const tarifasMetro = {
-    "CAMPOALEGRE": { base: 96837, adicional: 51 },
-    "PALERMO": { base: 75344, adicional: 51 },
-    "RIVERA": { base: 75344, adicional: 49 },
-    "VILLAVIEJA": { base: 75344, adicional: 57 },
-    "AIPE": { base: 96837, adicional: 53 },
-    "FORTALECILLAS": { base: 75344, adicional: 27 },
-    "BARAYA": { base: 53976, adicional: 57 },
-    "CAGUAN": { base: 45920, adicional: 27 },
-    "EL JUNCAL": { base: 46726, adicional: 53 },
-    "LAULLOA": { base: 47847, adicional: 49 },
-    "TELLO": { base: 41085, adicional: 51 },
-    "TRIUNFO": { base: 45920, adicional: 27 },
-    "SAN ANDRES TELLO": { base: 113916, adicional: 63 },
-    "SAN ANTONIO": { base: 113916, adicional: 63 }
+
+    "NEIVA": {
+      base: 49023,
+      adicional: 134
+    },
+
+    "EL TRIUNFO OCCIDENTE": {
+      base: 57038,
+      adicional: 78
+    },
+
+    "FORTALECILLA": {
+      base: 57038,
+      adicional: 78
+    },
+
+    "LA ULLOA": {
+      base: 56211,
+      adicional: 78
+    },
+
+    "CAGUAN": {
+      base: 53744,
+      adicional: 78
+    },
+
+    "AIPE": {
+      base: 113337,
+      adicional: 78
+    },
+
+    "BARAYA": {
+      base: 63173,
+      adicional: 78
+    },
+
+    "CAMPOALEGRE": {
+      base: 113337,
+      adicional: 78
+    },
+
+    "PALERMO": {
+      base: 88182,
+      adicional: 78
+    },
+
+    "EL JUNCAL": {
+      base: 54688,
+      adicional: 78
+    },
+
+    "RIVERA": {
+      base: 88182,
+      adicional: 78
+    },
+
+    "VILLAVIEJA": {
+      base: 88182,
+      adicional: 78
+    },
+
+    /*
+     * TELLO, SAN ANDRES TELLO y SAN ANTONIO
+     * no aparecen en la nueva tabla metropolitana.
+     * Se conservan las tarifas antiguas.
+     */
+
+    "TELLO": {
+      base: 41085,
+      adicional: 51
+    },
+
+    "SAN ANDRES TELLO": {
+      base: 113916,
+      adicional: 63
+    },
+
+    "SAN ANTONIO": {
+      base: 113916,
+      adicional: 63
+    },
+
+    /*
+     * Alias para evitar problemas si el HTML
+     * todavía utiliza los nombres anteriores.
+     */
+
+    "FORTALECILLAS": {
+      base: 57038,
+      adicional: 78
+    },
+
+    "LAULLOA": {
+      base: 56211,
+      adicional: 78
+    },
+
+    "TRIUNFO": {
+      base: 57038,
+      adicional: 78
+    }
   };
 
   if (!tarifasMetro[destinoMetro]) {
-    resultado.innerHTML = "❗ Destino metropolitano no válido.";
+    resultado.innerHTML =
+      "❗ Destino metropolitano no válido.";
     return;
   }
 
   const tarifa = tarifasMetro[destinoMetro];
+
   let total = tarifa.base;
 
   if (pesoMetro > 1000) {
     total += (pesoMetro - 1000) * tarifa.adicional;
   }
 
-  resultado.innerHTML = `✅ Tarifa Metropolitano para ${destinoMetro}: $${total.toFixed(0)}`;
+  resultado.innerHTML =
+    `✅ Tarifa Metropolitano para ${destinoMetro}: $${total.toLocaleString("es-CO", {
+      maximumFractionDigits: 0
+    })}`;
 }
 
+
+/* ============================================================
+   TARIFAS NACIONALES
+   ============================================================ */
+
 function calcularTarifaNacional() {
+
   const destino = document.getElementById("nacionalDestino").value;
   const tipoVehiculo = document.getElementById("tipoVehiculo").value;
   const resultado = document.getElementById("resultado");
 
   const tarifasNacional = {
-    "FLORENCIA": { "1.5": 718599, "2": 737426, "3.5": 793907, "4.5": 831562, "7": 526180 },
-    "GARZON": { "2": 492623, "3.5": 307137, "4.5": 400405 },
-    "LA PLATA": { "1.5": 539915, "2": 304136, "3.5": 449473, "4.5": 598815 },
-    "PITALITO": { "1.5": 377249, "2": 377249, "3.5": 622326, "4.5": 744864 },
-    "YAGUARA": { "1.5": 116910, "2": 151106, "3.5": 253698, "4.5": 322091 },
-    "ACEVEDO": { "1.5": 336771, "2": 392023, "3.5": 557782, "4.5": 668288, "10": 1236768 },
-    "AGRADO": { "1.5": 255399, "2": 302199, "3.5": 442607, "4.5": 536213 },
-    "ALGECIRAS": { "1.5": 118991, "2": 151495, "3.5": 248999, "4.5": 314002, "7": 497996 },
-    "ALPUJARRA": { "1.5": 263843, "2": 278144, "3.5": 321046, "4.5": 349647 },
-    "ALTAMIRA": { "1.5": 267721, "2": 315824, "3.5": 460131, "4.5": 556335 },
-    "BOGOTA": { "4.5": 1218330, "34": 3574531 },
-    "CALI": { "1.5": 1998371, "2": 1998371, "4.5": 2497965, "10": 3746947 },
-    "COLOMBIA": { "1.5": 202063, "2": 243014, "3.5": 365871, "4.5": 447776 },
-    "EL PATA": { "1.5": 226412, "2": 240714, "3.5": 283615, "4.5": 312215 },
-    "ELIAS": { "1.5": 315516, "2": 368169, "3.5": 526125, "4.5": 631431 },
-    "GIGANTE": { "1.5": 546363, "2": 377249, "3.5": 622326, "4.5": 744864 },
-    "GIRARDOT": { "1.5": 377249, "4.5": 669655 },
-    "GUADALUPE": { "1.5": 116910, "2": 151106, "3.5": 253698, "4.5": 322091 },
-    "HOBO": { "1.5": 164768, "2": 179068, "3.5": 221971, "4.5": 250573 },
-    "IBAGUE": { "1.5": 585590 },
-    "IQUIRA": { "1.5": 141295, "2": 175746, "3.5": 279101, "4.5": 348004 },
-    "ISNOS": { "1.5": 418145, "2": 481846, "3.5": 672958, "4.5": 800363 },
-    "LA ARGENTINA": { "1.5": 286629, "2": 336683, "3.5": 486839, "4.5": 586944 },
-    "MOCOA": { "1.5": 1012470, "2": 1026771, "3.5": 1069674, "4.5": 1098276 },
-    "NATAGA": { "1.5": 229902, "2": 274105, "3.5": 406711, "4.5": 495115 },
-    "NATAGAIMA": { "2": 268735, "4.5": 471497, "10": 917572 },
-    "OPORAPA": { "1.5": 373090, "2": 431594, "3.5": 607102, "4.5": 724108 },
-    "PAICOL": { "1.5": 208648, "2": 250251, "3.5": 375055, "4.5": 458260 },
-    "PAICOL - VEREDA EL CARMEN": { "2": 393142, "4.5": 851403 },
-    "PALESTINA": { "1.5": 376286, "2": 435439, "3.5": 612896, "4.5": 731203 },
-    "PALMIRA": { "1.5": 1012708 },
-    "PEREIRA": { "1.5": 961134 },
-    "PITAL": { "1.5": 262833, "2": 310283, "3.5": 452639, "4.5": 547545 },
-    "PUERTO ASIS": { "2": 1074938, "4.5": 1409646, "10": 1935615 },
-    "SALADO BLANCO": { "1.5": 341859, "2": 397110, "3.5": 562869, "4.5": 673375 },
-    "SAN AGUSTIN": { "1.5": 414951, "2": 478006, "3.5": 667164, "4.5": 793271 },
-    "SAN ANDRES DE TELLO": { "1.5": 153625, "2": 187348, "3.5": 288516, "4.5": 355960 },
-    "SAN ANTONIO": { "1.5": 153625, "2": 187348, "3.5": 288516, "4.5": 355960 },
-    "SAN VICENTE DEL CAGUAN": { "2": 1028938, "4.5": 1815774, "10": 2178929 },
-    "SANAGUSTIN": { "2": 414951 },
-    "SANTAMARIA": { "1.5": 114951, "2": 146802, "3.5": 242359, "4.5": 306061 },
-    "SANTANDER DE QUILICHAO": { "4.5": 1031459 },
-    "SUAZA": { "1.5": 290021, "2": 340074, "3.5": 490233, "4.5": 590336 },
-    "TARQUI": { "1.5": 288327, "2": 338378, "3.5": 488535, "4.5": 588642 },
-    "TERUEL": { "1.5": 112406, "2": 144259, "3.5": 239814, "4.5": 303518 },
-    "TESALIA": { "1.5": 186346, "2": 225999, "3.5": 344956, "4.5": 424260 },
-    "TIMANA": { "1.5": 298953, "2": 350305, "3.5": 504363, "4.5": 607068 }
+
+    "FLORENCIA": {
+      "1.5": 790459,
+      "2": 811169,
+      "3.5": 873297,
+      "4.5": 914718,
+      "7": 578798
+    },
+
+    "GARZON": {
+      "2": 541885,
+      "3.5": 337851,
+      "4.5": 440446
+    },
+
+    "LA PLATA": {
+      "1.5": 593906,
+      "2": 334549,
+      "3.5": 494420,
+      "4.5": 658696
+    },
+
+    "PITALITO": {
+      "1.5": 414974,
+      "2": 414974,
+      "3.5": 684559,
+      "4.5": 819350
+    },
+
+    "YAGUARA": {
+      "1.5": 128601,
+      "2": 166217,
+      "3.5": 279067,
+      "4.5": 354300
+    },
+
+    "ACEVEDO": {
+      "1.5": 370448,
+      "2": 431225,
+      "3.5": 613560,
+      "4.5": 735116,
+      "10": 1360444
+    },
+
+    "AGRADO": {
+      "1.5": 280939,
+      "2": 332419,
+      "3.5": 486867,
+      "4.5": 589834
+    },
+
+    "ALGECIRAS": {
+      "1.5": 130890,
+      "2": 166644,
+      "3.5": 273898,
+      "4.5": 345402,
+      "7": 547796
+    },
+
+    "ALPUJARRA": {
+      "1.5": 290227,
+      "2": 305958,
+      "3.5": 353150,
+      "4.5": 384611
+    },
+
+    "ALTAMIRA": {
+      "1.5": 294493,
+      "2": 347407,
+      "3.5": 506145,
+      "4.5": 611968
+    },
+
+    "BOGOTA": {
+      "4.5": 1340163,
+      "34": 3931984
+    },
+
+    "CALI": {
+      "1.5": 2198208,
+      "2": 2198208,
+      "4.5": 2747762,
+      "10": 4121642
+    },
+
+    "COLOMBIA": {
+      "1.5": 222269,
+      "2": 267315,
+      "3.5": 402458,
+      "4.5": 492553
+    },
+
+    "EL PATA": {
+      "1.5": 249053,
+      "2": 264785,
+      "3.5": 311976,
+      "4.5": 343437
+    },
+
+    "ELIAS": {
+      "1.5": 347067,
+      "2": 404986,
+      "3.5": 578737,
+      "4.5": 694574
+    },
+
+    "GIGANTE": {
+      "1.5": 601000,
+      "2": 414974,
+      "3.5": 684559,
+      "4.5": 819350
+    },
+
+    "GIRARDOT": {
+      "1.5": 414974,
+      "4.5": 736620
+    },
+
+    "GUADALUPE": {
+      "1.5": 128601,
+      "2": 166217,
+      "3.5": 279067,
+      "4.5": 354300
+    },
+
+    "HOBO": {
+      "1.5": 181245,
+      "2": 196975,
+      "3.5": 244168,
+      "4.5": 275631
+    },
+
+    "IBAGUE": {
+      "1.5": 644149
+    },
+
+    "IQUIRA": {
+      "1.5": 155424,
+      "2": 193321,
+      "3.5": 307011,
+      "4.5": 382804
+    },
+
+    "ISNOS": {
+      "1.5": 459959,
+      "2": 530031,
+      "3.5": 740254,
+      "4.5": 880400
+    },
+
+    "LA ARGENTINA": {
+      "1.5": 315292,
+      "2": 370351,
+      "3.5": 535523,
+      "4.5": 645638
+    },
+
+    "MOCOA": {
+      "1.5": 1113717,
+      "2": 1129448,
+      "3.5": 1176641,
+      "4.5": 1208103
+    },
+
+    "NATAGA": {
+      "1.5": 252893,
+      "2": 301515,
+      "3.5": 447382,
+      "4.5": 544626
+    },
+
+    "NATAGAIMA": {
+      "2": 295608,
+      "4.5": 518646,
+      "10": 1009329
+    },
+
+    "OPORAPA": {
+      "1.5": 410399,
+      "2": 474754,
+      "3.5": 667812,
+      "4.5": 796519
+    },
+
+    "PAICOL": {
+      "1.5": 229513,
+      "2": 275276,
+      "3.5": 412561,
+      "4.5": 504086
+    },
+
+    "PAICOL - VEREDA EL CARMEN": {
+      "2": 432456,
+      "4.5": 936543
+    },
+
+    "PALESTINA": {
+      "1.5": 413914,
+      "2": 478983,
+      "3.5": 674186,
+      "4.5": 804323
+    },
+
+    "PALMIRA": {
+      "1.5": 1113978
+    },
+
+    "PEREIRA": {
+      "1.5": 1057248
+    },
+
+    "PITAL": {
+      "1.5": 289116,
+      "2": 341311,
+      "3.5": 497903,
+      "4.5": 602300
+    },
+
+    "PUERTO ASIS": {
+      "2": 1182432,
+      "4.5": 1550611,
+      "10": 2129177
+    },
+
+    "SALADO BLANCO": {
+      "1.5": 376045,
+      "2": 436821,
+      "3.5": 619156,
+      "4.5": 740712
+    },
+
+    "SAN AGUSTIN": {
+      "1.5": 456446,
+      "2": 525806,
+      "3.5": 733881,
+      "4.5": 872598
+    },
+
+    "SAN ANDRES DE TELLO": {
+      "1.5": 168988,
+      "2": 206083,
+      "3.5": 317367,
+      "4.5": 391556
+    },
+
+    "SAN ANTONIO": {
+      "1.5": 168988,
+      "2": 206083,
+      "3.5": 317367,
+      "4.5": 391556
+    },
+
+    "SAN VICENTE DEL CAGUAN": {
+      "2": 1131832,
+      "4.5": 1997352,
+      "10": 2396822
+    },
+
+    "SANAGUSTIN": {
+      "2": 456446
+    },
+
+    "SANTAMARIA": {
+      "1.5": 126446,
+      "2": 161482,
+      "3.5": 266594,
+      "4.5": 336667
+    },
+
+    "SANTANDER DE QUILICHAO": {
+      "4.5": 1134605
+    },
+
+    "SUAZA": {
+      "1.5": 319023,
+      "2": 374081,
+      "3.5": 539256,
+      "4.5": 649370
+    },
+
+    "TARQUI": {
+      "1.5": 317160,
+      "2": 372216,
+      "3.5": 537389,
+      "4.5": 647506
+    },
+
+    "TERUEL": {
+      "1.5": 123647,
+      "2": 158685,
+      "3.5": 263796,
+      "4.5": 333870
+    },
+
+    "TESALIA": {
+      "1.5": 204981,
+      "2": 248599,
+      "3.5": 379452,
+      "4.5": 466686
+    },
+
+    "TIMANA": {
+      "1.5": 328848,
+      "2": 385336,
+      "3.5": 554799,
+      "4.5": 667775
+    }
   };
 
-  if (!tarifasNacional[destino] || !tarifasNacional[destino][tipoVehiculo]) {
-    resultado.innerHTML = "❗ Combinación de destino y tipo de vehículo no válida.";
+
+  if (!tarifasNacional[destino] ||
+      !tarifasNacional[destino][tipoVehiculo]) {
+
+    resultado.innerHTML =
+      "❗ Combinación de destino y tipo de vehículo no válida.";
+
     return;
   }
 
   const tarifa = tarifasNacional[destino][tipoVehiculo];
-  resultado.innerHTML = `✅ Tarifa Nacional para ${destino} con vehículo tipo ${tipoVehiculo}: $${tarifa.toLocaleString()}`;
+
+  resultado.innerHTML =
+    `✅ Tarifa Nacional para ${destino} con vehículo tipo ${tipoVehiculo}: $${tarifa.toLocaleString("es-CO")}`;
 }
