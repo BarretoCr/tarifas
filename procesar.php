@@ -15,10 +15,10 @@ if ($destino == "urbano") {
     $zona = $_POST['zona'];
 
     $tarifas = [
-        "0" => ["minimo" => 15122, "adicional" => 25],
-        "1" => ["minimo" => 23488, "adicional" => 30],
-        "2" => ["minimo" => 34936, "adicional" => 43],
-        "3" => ["minimo" => 15122, "adicional" => 46]
+        "0" => ["minimo" => 17783, "adicional" => 28],
+        "1" => ["minimo" => 27641, "adicional" => 33],
+        "2" => ["minimo" => 41113, "adicional" => 43],
+        "3" => ["minimo" => 48888, "adicional" => 54]
     ];
 
     $minimo = $tarifas[$zona]["minimo"];
