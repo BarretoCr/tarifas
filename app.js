@@ -35,23 +35,23 @@ function calcularTarifaUrbano() {
 
   switch (zona) {
     case 0:
-      tarifaBase = 15122;
-      adicional = 25;
+      tarifaBase = 17784;
+      adicional = 28;
       break;
 
     case 1:
-      tarifaBase = 23488;
-      adicional = 30;
+      tarifaBase = 27641;
+      adicional = 33;
       break;
 
     case 2:
-      tarifaBase = 34936;
+      tarifaBase = 41113;
       adicional = 43;
       break;
 
     case 3:
-      tarifaBase = 41544;
-      adicional = 46;
+      tarifaBase = 48888;
+      adicional = 54;
       break;
 
     default:
