@@ -7,10 +7,10 @@ if ($destino === 'urbano') {
 
     // Definir tarifas base y costo por kg adicional
     $tarifas = [
-        "0" => ["minima" => 15122, "adicional" => 25],
-        "1" => ["minima" => 23488, "adicional" => 30],
-        "2" => ["minima" => 34936, "adicional" => 43],
-        "3" => ["minima" => 15122, "adicional" => 46],
+        "0" => ["minima" => 17783, "adicional" => 28],
+        "1" => ["minima" => 27641, "adicional" => 33],
+        "2" => ["minima" => 41113, "adicional" => 43],
+        "3" => ["minima" => 48888, "adicional" => 54],
     ];
 
     if (isset($tarifas[$zona])) {
