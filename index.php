@@ -1,149 +1,457 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Calculadora de Tarifa de Transporte</title>
-  <style>
-    body {
-      background-color: #0A1D37;
-      color: #ffffff;
-      font-family: 'Segoe UI', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .container {
-      background-color: #102A43;
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 0 20px #1E3A5F;
-      width: 400px;
-    }
-
-    h2, h1 {
-      text-align: center;
-      color: #4FC3F7;
-    }
-
-    label {
-      display: block;
-      margin-top: 15px;
-    }
-
-    select, input[type="number"], button {
-      width: 100%;
-      padding: 10px;
-      margin-top: 8px;
-      border: none;
-      border-radius: 8px;
-    }
-
-    button {
-      background-color: #4FC3F7;
-      color: #0A1D37;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 20px;
-    }
-
-    button:hover {
-      background-color: #29B6F6;
-    }
-
-    .resultado {
-      margin-top: 20px;
-      background-color: #1A3B5D;
-      padding: 15px;
-      border-radius: 10px;
-    }
-
-    a {
-      color: #4FC3F7;
-      text-decoration: none;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Tarifas de Transporte</title>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
+
 <body>
+
   <div class="container">
-    <h2>Tarifas de Transporte</h2>
-    <form method="POST">
-      <label for="destino">Destino del vehículo:</label>
-      <select name="destino" id="destino" required onchange="toggleUrbanoFields(this.value)">
-        <option value="">Seleccione...</option>
-        <option value="urbano" <?= (isset($_POST['destino']) && $_POST['destino'] === 'urbano') ? 'selected' : '' ?>>Urbano</option>
-        <option value="metropolitano" <?= (isset($_POST['destino']) && $_POST['destino'] === 'metropolitano') ? 'selected' : '' ?>>Metropolitano</option>
-        <option value="nacional" <?= (isset($_POST['destino']) && $_POST['destino'] === 'nacional') ? 'selected' : '' ?>>Nacional</option>
+
+    <h1>🚚 Calculadora de Tarifas</h1>
+
+    <label for="destino">
+      Selecciona el destino del vehículo:
+    </label>
+
+    <select id="destino" onchange="mostrarFormulario()">
+      <option value="">-- Selecciona --</option>
+      <option value="urbano">Urbano</option>
+      <option value="metropolitano">Metropolitano</option>
+      <option value="nacional">Nacional</option>
+    </select>
+
+
+    <!-- =====================================================
+         FORMULARIO DESTINO URBANO
+    ====================================================== -->
+
+    <div id="formularioUrbano" class="formulario oculto">
+
+      <h2>🏙️ Destino Urbano</h2>
+
+      <label for="peso">
+        Peso de la carga (kg):
+      </label>
+
+      <input
+        type="number"
+        id="peso"
+        min="0"
+        step="0.01"
+        placeholder="Ingrese el peso en kg"
+        required
+      />
+
+      <label for="zona">
+        Selecciona la zona:
+      </label>
+
+      <select id="zona">
+
+        <option value="0">
+          Zona 0
+        </option>
+
+        <option value="1">
+          Zona 1
+        </option>
+
+        <option value="2">
+          Zona 2
+        </option>
+
+        <option value="3">
+          Zona 3
+        </option>
+
       </select>
 
-      <div id="urbanoFields" style="display:none;">
-        <label for="peso">Peso de la carga (kg):</label>
-        <input type="number" name="peso" id="peso" min="1" value="<?= $_POST['peso'] ?? '' ?>">
+      <button onclick="calcularTarifaUrbano()">
+        Calcular Tarifa
+      </button>
 
-        <label for="zona">Zona:</label>
-        <select name="zona" id="zona">
-          <option value="0" <?= (isset($_POST['zona']) && $_POST['zona'] == '0') ? 'selected' : '' ?>>Zona 0</option>
-          <option value="1" <?= (isset($_POST['zona']) && $_POST['zona'] == '1') ? 'selected' : '' ?>>Zona 1</option>
-          <option value="2" <?= (isset($_POST['zona']) && $_POST['zona'] == '2') ? 'selected' : '' ?>>Zona 2</option>
-          <option value="3" <?= (isset($_POST['zona']) && $_POST['zona'] == '3') ? 'selected' : '' ?>>Zona 3</option>
-        </select>
-      </div>
+    </div>
 
-      <button type="submit">Calcular Tarifa</button>
-    </form>
 
-    <?php
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
-      $destino = $_POST['destino'];
+    <!-- =====================================================
+         FORMULARIO DESTINO METROPOLITANO
+    ====================================================== -->
 
-      if ($destino === 'urbano') {
-        $peso = (int)$_POST['peso'];
-        $zona = $_POST['zona'];
+    <div id="formularioMetropolitano" class="formulario oculto">
 
-        $tarifas = [
-          "0" => ["minima" => 15122, "adicional" => 25],
-          "1" => ["minima" => 23488, "adicional" => 30],
-          "2" => ["minima" => 34936, "adicional" => 43],
-          "3" => ["minima" => 15122, "adicional" => 46],
-        ];
+      <h2>🚛 Destino Metropolitano</h2>
 
-        if (isset($tarifas[$zona])) {
-          $tarifa = $tarifas[$zona];
-          $tarifa_total = $tarifa["minima"];
-          if ($peso > 750) {
-            $extra_kg = $peso - 750;
-            $tarifa_total += $extra_kg * $tarifa["adicional"];
-          }
+      <label for="metroDestino">
+        Selecciona el destino metropolitano:
+      </label>
 
-          echo "<div class='resultado'>";
-          echo "<h1>Tarifa Calculada</h1>";
-          echo "<p>Destino: <strong>Urbano</strong></p>";
-          echo "<p>Zona: <strong>$zona</strong></p>";
-          echo "<p>Peso: <strong>$peso kg</strong></p>";
-          echo "<p>Tarifa total: <strong>$ " . number_format($tarifa_total, 0, ',', '.') . "</strong></p>";
-          echo "</div>";
-        }
-      } else {
-        echo "<div class='resultado'>";
-        echo "<h1>🚧 En construcción</h1>";
-        echo "<p>El cálculo para el destino <strong>$destino</strong> aún no está disponible.</p>";
-        echo "</div>";
-      }
-    }
-    ?>
+      <select id="metroDestino">
+
+        <option value="">
+          -- Selecciona destino --
+        </option>
+
+        <!-- NUEVAS TARIFAS METROPOLITANAS -->
+
+        <option value="NEIVA">
+          NEIVA
+        </option>
+
+        <option value="EL TRIUNFO OCCIDENTE">
+          EL TRIUNFO OCCIDENTE
+        </option>
+
+        <option value="FORTALECILLA">
+          FORTALECILLA
+        </option>
+
+        <option value="LA ULLOA">
+          LA ULLOA
+        </option>
+
+        <option value="CAGUAN">
+          CAGUAN
+        </option>
+
+        <option value="AIPE">
+          AIPE
+        </option>
+
+        <option value="BARAYA">
+          BARAYA
+        </option>
+
+        <option value="CAMPOALEGRE">
+          CAMPOALEGRE
+        </option>
+
+        <option value="PALERMO">
+          PALERMO
+        </option>
+
+        <option value="EL JUNCAL">
+          EL JUNCAL
+        </option>
+
+        <option value="RIVERA">
+          RIVERA
+        </option>
+
+        <option value="VILLAVIEJA">
+          VILLAVIEJA
+        </option>
+
+
+        <!-- DESTINOS QUE NO APARECEN
+             EN LA NUEVA TABLA.
+             SE CONSERVAN POR COMPATIBILIDAD -->
+
+        <option value="TELLO">
+          TELLO
+        </option>
+
+        <option value="SAN ANDRES TELLO">
+          SAN ANDRES TELLO
+        </option>
+
+        <option value="SAN ANTONIO">
+          SAN ANTONIO
+        </option>
+
+      </select>
+
+
+      <label for="pesoMetro">
+        Peso de la carga (kg):
+      </label>
+
+      <input
+        type="number"
+        id="pesoMetro"
+        min="0"
+        step="0.01"
+        placeholder="Ingrese el peso en kg"
+        required
+      />
+
+      <button onclick="calcularTarifaMetropolitano()">
+        Calcular Tarifa
+      </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         FORMULARIO DESTINO NACIONAL
+    ====================================================== -->
+
+    <div id="formularioNacional" class="formulario oculto">
+
+      <h2>🌎 Destino Nacional</h2>
+
+      <label for="nacionalDestino">
+        Selecciona el destino nacional:
+      </label>
+
+      <select id="nacionalDestino">
+
+        <option value="">
+          -- Selecciona destino --
+        </option>
+
+        <option value="ACEVEDO">
+          ACEVEDO
+        </option>
+
+        <option value="AGRADO">
+          AGRADO
+        </option>
+
+        <option value="ALGECIRAS">
+          ALGECIRAS
+        </option>
+
+        <option value="ALPUJARRA">
+          ALPUJARRA
+        </option>
+
+        <option value="ALTAMIRA">
+          ALTAMIRA
+        </option>
+
+        <option value="BOGOTA">
+          BOGOTA
+        </option>
+
+        <option value="CALI">
+          CALI
+        </option>
+
+        <option value="COLOMBIA">
+          COLOMBIA
+        </option>
+
+        <option value="EL PATA">
+          EL PATA
+        </option>
+
+        <option value="ELIAS">
+          ELIAS
+        </option>
+
+        <option value="FLORENCIA">
+          FLORENCIA
+        </option>
+
+        <option value="GARZON">
+          GARZON
+        </option>
+
+        <option value="GIGANTE">
+          GIGANTE
+        </option>
+
+        <option value="GIRARDOT">
+          GIRARDOT
+        </option>
+
+        <option value="GUADALUPE">
+          GUADALUPE
+        </option>
+
+        <option value="HOBO">
+          HOBO
+        </option>
+
+        <option value="IBAGUE">
+          IBAGUE
+        </option>
+
+        <option value="IQUIRA">
+          IQUIRA
+        </option>
+
+        <option value="ISNOS">
+          ISNOS
+        </option>
+
+        <option value="LA ARGENTINA">
+          LA ARGENTINA
+        </option>
+
+        <option value="LA PLATA">
+          LA PLATA
+        </option>
+
+        <option value="MOCOA">
+          MOCOA
+        </option>
+
+        <option value="NATAGA">
+          NATAGA
+        </option>
+
+        <option value="NATAGAIMA">
+          NATAGAIMA
+        </option>
+
+        <option value="OPORAPA">
+          OPORAPA
+        </option>
+
+        <option value="PAICOL">
+          PAICOL
+        </option>
+
+        <option value="PAICOL - VEREDA EL CARMEN">
+          PAICOL - VEREDA EL CARMEN
+        </option>
+
+        <option value="PALESTINA">
+          PALESTINA
+        </option>
+
+        <option value="PALMIRA">
+          PALMIRA
+        </option>
+
+        <option value="PEREIRA">
+          PEREIRA
+        </option>
+
+        <option value="PITAL">
+          PITAL
+        </option>
+
+        <option value="PITALITO">
+          PITALITO
+        </option>
+
+        <option value="PUERTO ASIS">
+          PUERTO ASIS
+        </option>
+
+        <option value="SALADO BLANCO">
+          SALADO BLANCO
+        </option>
+
+        <option value="SAN AGUSTIN">
+          SAN AGUSTIN
+        </option>
+
+        <option value="SAN ANDRES DE TELLO">
+          SAN ANDRES DE TELLO
+        </option>
+
+        <option value="SAN ANTONIO">
+          SAN ANTONIO
+        </option>
+
+        <option value="SAN VICENTE DEL CAGUAN">
+          SAN VICENTE DEL CAGUAN
+        </option>
+
+        <option value="SANAGUSTIN">
+          SANAGUSTIN
+        </option>
+
+        <option value="SANTAMARIA">
+          SANTAMARIA
+        </option>
+
+        <option value="SANTANDER DE QUILICHAO">
+          SANTANDER DE QUILICHAO
+        </option>
+
+        <option value="SUAZA">
+          SUAZA
+        </option>
+
+        <option value="TARQUI">
+          TARQUI
+        </option>
+
+        <option value="TERUEL">
+          TERUEL
+        </option>
+
+        <option value="TESALIA">
+          TESALIA
+        </option>
+
+        <option value="TIMANA">
+          TIMANA
+        </option>
+
+        <option value="YAGUARA">
+          YAGUARA
+        </option>
+
+      </select>
+
+
+      <label for="tipoVehiculo">
+        Selecciona la tipología del vehículo:
+      </label>
+
+      <select id="tipoVehiculo">
+
+        <option value="1.5">
+          1,5
+        </option>
+
+        <option value="2">
+          2
+        </option>
+
+        <option value="3.5">
+          3,5
+        </option>
+
+        <option value="4.5">
+          4,5
+        </option>
+
+        <option value="7">
+          7
+        </option>
+
+        <option value="10">
+          10
+        </option>
+
+        <option value="34">
+          34
+        </option>
+
+      </select>
+
+
+      <button onclick="calcularTarifaNacional()">
+        Calcular Tarifa
+      </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESULTADO
+    ====================================================== -->
+
+    <div id="resultado"></div>
+
   </div>
 
-  <script>
-    function toggleUrbanoFields(value) {
-      document.getElementById('urbanoFields').style.display = (value === 'urbano') ? 'block' : 'none';
-    }
 
-    // Mostrar los campos si ya se envió el formulario con destino urbano
-    window.onload = function() {
-      const destino = document.getElementById('destino').value;
-      toggleUrbanoFields(destino);
-    };
-  </script>
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="app.js"></script>
+
 </body>
 </html>
