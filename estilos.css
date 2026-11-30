@@ -1,230 +1,105 @@
-
 /* ============================================================
-   CONFIGURACIÓN GENERAL
+   ESTILOS GENERALES
    ============================================================ */
 
-* {
-    box-sizing: border-box;
-}
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(135deg, #071426, #0d1b2a, #142b40);
+    font-family: Arial, sans-serif;
+    background-color: #0d1b2a;
     color: #ffffff;
     margin: 0;
     padding: 0;
-    min-height: 100vh;
-}
-
-.contenedor-principal {
-    width: 100%;
-    max-width: 1150px;
-    margin: 0 auto;
-    padding: 25px;
 }
 
 
 /* ============================================================
-   ENCABEZADO
+   CONTENEDOR PRINCIPAL
    ============================================================ */
 
-.encabezado {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
-    padding: 25px 20px;
-    margin-bottom: 25px;
-    background: rgba(27, 38, 59, 0.85);
-    border: 1px solid rgba(0, 180, 216, 0.25);
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-}
-
-.logo-contenedor {
-    flex: 0 0 200px;
-    width: 200px;
-    max-width: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.logo {
-    display: block;
-    width: 100%;
-    max-width: 180px;
-    max-height: 115px;
-    height: auto;
-    object-fit: contain;
-    margin: 0 auto;
-}
-
-.encabezado-texto {
-    flex: 1;
-    text-align: left;
-}
-
-.etiqueta {
-    display: inline-block;
-    color: #00b4d8;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
-
-.encabezado h1 {
-    color: #ffffff;
-    font-size: 34px;
-    margin: 5px 0 10px;
-    text-align: left;
-}
-
-.encabezado-texto p {
-    color: #c5d5e0;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0 0 12px;
-}
-
-.ubicacion {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #00d4f5;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.punto-ubicacion {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #00ffae;
-    box-shadow: 0 0 8px #00ffae;
-}
-
-
-/* ============================================================
-   PANEL PRINCIPAL
-   ============================================================ */
-
-.panel-calculadora {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 30px;
+.container {
+    max-width: 500px;
+    margin: 50px auto;
     background-color: #1b263b;
-    border: 1px solid rgba(0, 180, 216, 0.25);
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-}
-
-.titulo-seccion {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.subtitulo {
-    color: #00b4d8;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.titulo-seccion h2 {
-    color: #ffffff;
-    font-size: 24px;
-    text-align: left;
-    margin: 8px 0;
-}
-
-.titulo-seccion p {
-    color: #b8c9d8;
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0;
-}
-
-.icono-calculadora {
-    font-size: 42px;
-    flex-shrink: 0;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
 }
 
 
 /* ============================================================
-   CAMPOS Y FORMULARIOS
+   TITULOS
    ============================================================ */
 
-.campo {
-    width: 100%;
-    margin-top: 18px;
+h1,
+h2 {
+    text-align: center;
+    color: #00b4d8;
 }
 
-label {
+
+/* ============================================================
+   FORMULARIOS
+   ============================================================ */
+
+label,
+select,
+input,
+button {
     display: block;
     width: 100%;
-    margin-bottom: 8px;
-    color: #dce8f0;
-    font-size: 14px;
-    font-weight: bold;
+    margin-top: 15px;
+    font-size: 16px;
+    box-sizing: border-box;
 }
 
 input,
 select {
-    display: block;
-    width: 100%;
-    min-height: 45px;
-    padding: 12px;
-    border: 1px solid #d1dbe5;
-    border-radius: 7px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
     background-color: #ffffff;
     color: #14213d;
-    font-size: 15px;
-    outline: none;
 }
 
 input:focus,
 select:focus {
-    border-color: #00b4d8;
-    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
-}
-
-.formulario {
-    margin-top: 20px;
-    padding: 20px;
-    background-color: #243447;
-    border: 1px solid rgba(0, 180, 216, 0.2);
-    border-radius: 12px;
-}
-
-.formulario-servicio h3 {
-    color: #00d4f5;
-    font-size: 20px;
-    margin: 15px 0 8px;
-}
-
-.descripcion-formulario {
-    color: #b8c9d8;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 5px 0 15px;
-}
-
-.separador {
-    width: 100%;
-    height: 1px;
-    background: rgba(0, 180, 216, 0.35);
-    margin-bottom: 15px;
+    outline: 2px solid #00b4d8;
 }
 
 
 /* ============================================================
-   VISIBILIDAD DE FORMULARIOS
+   BOTONES
+   ============================================================ */
+
+button {
+    background-color: #0077b6;
+    color: white;
+    padding: 12px;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #00b4d8;
+}
+
+
+/* ============================================================
+   FORMULARIOS CONTENEDORES
+   ============================================================ */
+
+.formulario {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #243447;
+    border-radius: 8px;
+}
+
+
+/* ============================================================
+   OCULTAR FORMULARIOS
    ============================================================ */
 
 .oculto {
@@ -233,49 +108,12 @@ select:focus {
 
 
 /* ============================================================
-   BOTONES
-   ============================================================ */
-
-button,
-.btn-calcular {
-    display: block;
-    width: 100%;
-    min-height: 47px;
-    padding: 13px 18px;
-    margin-top: 22px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #0077b6, #00a6d6);
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-button:hover,
-.btn-calcular:hover {
-    background: linear-gradient(135deg, #0096c7, #00b4d8);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 180, 216, 0.25);
-}
-
-button:active,
-.btn-calcular:active {
-    transform: scale(0.99);
-}
-
-
-/* ============================================================
    RESULTADO GENERAL
    ============================================================ */
 
-#resultado,
-.resultado {
-    display: block;
-    width: 100%;
+#resultado {
     margin-top: 25px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     text-align: center;
 }
@@ -286,7 +124,6 @@ button:active,
    ============================================================ */
 
 .resultado-card {
-    width: 100%;
     background-color: #243447;
     padding: 22px;
     margin-top: 20px;
@@ -296,6 +133,11 @@ button:active,
     text-align: left;
 }
 
+
+/* ============================================================
+   TITULO DEL RESULTADO
+   ============================================================ */
+
 .resultado-card h3 {
     color: #00b4d8;
     text-align: center;
@@ -303,24 +145,38 @@ button:active,
     margin-bottom: 20px;
 }
 
+
+/* ============================================================
+   PARRAFOS DEL RESULTADO
+   ============================================================ */
+
 .resultado-card p {
-    color: #e3edf5;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
     margin: 12px 0;
     font-weight: normal;
 }
 
+
+/* ============================================================
+   VALOR DEL FLETE
+   ============================================================ */
+
 .resultado-card .valor-flete {
     background-color: #0d1b2a;
-    padding: 16px;
+    padding: 15px;
     border-radius: 8px;
     text-align: center;
     color: #00ffae;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
     margin-top: 20px;
 }
+
+
+/* ============================================================
+   NOTAS
+   ============================================================ */
 
 .resultado-card small {
     display: block;
@@ -333,192 +189,21 @@ button:active,
 
 
 /* ============================================================
-   TARJETAS INFORMATIVAS
-   ============================================================ */
-
-.caracteristicas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin: 30px auto;
-}
-
-.tarjeta-caracteristica {
-    padding: 22px 15px;
-    background-color: #1b263b;
-    border: 1px solid rgba(0, 180, 216, 0.2);
-    border-radius: 12px;
-    text-align: center;
-    transition: transform 0.25s ease;
-}
-
-.tarjeta-caracteristica:hover {
-    transform: translateY(-4px);
-}
-
-.icono-tarjeta {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.tarjeta-caracteristica h3 {
-    color: #00b4d8;
-    font-size: 17px;
-    margin: 8px 0;
-}
-
-.tarjeta-caracteristica p {
-    color: #b8c9d8;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 0;
-}
-
-
-/* ============================================================
-   PIE DE PÁGINA
-   ============================================================ */
-
-.pie-pagina {
-    margin-top: 35px;
-    padding: 20px 10px;
-    text-align: center;
-    color: #a9c2d1;
-    font-size: 12px;
-}
-
-.pie-pagina p {
-    line-height: 1.6;
-}
-
-.pie-pagina strong {
-    color: #00b4d8;
-}
-
-.pie-pagina span {
-    color: #829aaa;
-}
-
-.linea-footer {
-    height: 1px;
-    max-width: 500px;
-    margin: 0 auto 20px;
-    background: linear-gradient(
-        to right,
-        transparent,
-        #00b4d8,
-        transparent
-    );
-}
-
-
-/* ============================================================
-   RESPONSIVE - TABLETAS
-   ============================================================ */
-
-@media screen and (max-width: 800px) {
-
-    .contenedor-principal {
-        padding: 18px;
-    }
-
-    .encabezado {
-        gap: 20px;
-    }
-
-    .logo-contenedor {
-        flex-basis: 150px;
-        width: 150px;
-        max-width: 150px;
-    }
-
-    .logo {
-        max-width: 140px;
-        max-height: 100px;
-    }
-
-    .encabezado h1 {
-        font-size: 28px;
-    }
-
-    .caracteristicas {
-        gap: 12px;
-    }
-}
-
-
-/* ============================================================
-   RESPONSIVE - CELULARES
+   RESPONSIVE
    ============================================================ */
 
 @media screen and (max-width: 600px) {
 
-    .contenedor-principal {
-        padding: 12px;
+    .container {
+        width: calc(100% - 30px);
+        max-width: none;
+        margin: 20px auto;
+        padding: 20px;
+        box-sizing: border-box;
     }
 
-    .encabezado {
-        flex-direction: column;
-        gap: 12px;
-        padding: 20px 15px;
-        text-align: center;
-    }
-
-    .logo-contenedor {
-        flex: none;
-        width: 100%;
-        max-width: 150px;
-    }
-
-    .logo {
-        width: 100%;
-        max-width: 130px;
-        max-height: 85px;
-    }
-
-    .encabezado-texto {
-        text-align: center;
-    }
-
-    .etiqueta {
-        font-size: 10px;
-    }
-
-    .encabezado h1 {
-        font-size: 25px;
-        text-align: center;
-    }
-
-    .encabezado-texto p {
-        font-size: 13px;
-    }
-
-    .ubicacion {
-        justify-content: center;
-    }
-
-    .panel-calculadora {
-        padding: 20px 15px;
-    }
-
-    .titulo-seccion h2 {
-        font-size: 20px;
-    }
-
-    .titulo-seccion p {
-        font-size: 13px;
-    }
-
-    .icono-calculadora {
-        font-size: 30px;
-    }
-
-    .formulario {
-        padding: 15px;
-    }
-
-    .caracteristicas {
-        grid-template-columns: 1fr;
+    h1 {
+        font-size: 24px;
     }
 
     .resultado-card {
@@ -526,10 +211,6 @@ button:active,
     }
 
     .resultado-card .valor-flete {
-        font-size: 19px;
-    }
-
-    .pie-pagina {
-        font-size: 11px;
+        font-size: 18px;
     }
 }
