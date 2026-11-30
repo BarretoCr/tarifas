@@ -10,6 +10,20 @@ body {
     padding: 0;
 }
 
+/* ============================================================
+   LOGO
+   ============================================================ */
+
+.logo {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    max-height: 110px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
 
 /* ============================================================
    CONTENEDOR PRINCIPAL
